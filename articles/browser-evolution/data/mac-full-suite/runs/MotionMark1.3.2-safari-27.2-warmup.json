@@ -1,0 +1,30 @@
+{
+  "suite": "MotionMark1.3.2",
+  "url": "http://127.0.0.1:18726/MotionMark1.3.2/",
+  "build": "safari-27.2",
+  "version": "27.2",
+  "round": 0,
+  "phase": "warmup",
+  "setupStartedUtc": "2026-12-14T14:44:07+00:00",
+  "requiredMotionMarkFps": 60,
+  "webdriverVersion": "27.2",
+  "display": {
+    "screen": [
+      1728,
+      1117
+    ],
+    "crossOriginIsolated": true,
+    "visibility": "visible",
+    "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Safari/605.1.15",
+    "devicePixelRatio": 2,
+    "viewport": [
+      1440,
+      840
+    ],
+    "focused": true
+  },
+  "detectedMotionMarkFps": 30,
+  "status": "failed",
+  "error": "MotionMark detected 30 fps, expected 60 fps",
+  "finishedUtc": "2026-12-14T14:44:19+00:00"
+}
