@@ -31,7 +31,7 @@ SUITES = {
         "score": "#result-summary.done .score",
         "details": """return {benchmarks: JetStream.benchmarks.map(test =>
             ({name: test.name, score: test.score})), errors: JetStream.errors};""",
-        "limit": 600,
+        "limit": 1800,
     },
     "MotionMark1.3.2": {
         "start": "#start-button:not([disabled])",
@@ -142,8 +142,8 @@ def browser(build, root, log):
                     process.wait()
 
 
-def script(base, route, source):
-    return request(base, route + "/execute/sync", {"script": source, "args": []})
+def script(base, route, source, timeout=30):
+    return request(base, route + "/execute/sync", {"script": source, "args": []}, timeout=timeout)
 
 
 def matching_viewport(base, route):
@@ -202,6 +202,9 @@ def trial(build, suite, root, log, result):
             time.sleep(2)
         else:
             raise BenchmarkError(f"The start control did not appear within 90 seconds: {selector}")
+        if suite == "JetStream3.0":
+            with suppress(DriverError):
+                request(base, route + "/timeouts", {"script": 175000})
         button = request(base, route + "/element", {"using": "css selector", "value": selector})
         usage = MacUsage(driver_pid, build["browser"])
         usage.start()
@@ -225,8 +228,8 @@ def measure(base, route, button, config, suite, result, usage):
                 transport: [document, ...Array.from(document.querySelectorAll('iframe'), frame => frame.contentDocument)]
                     .map(doc => doc?.querySelector('h1')?.textContent.trim())
                     .find(title => /^(?:50[234]) (?:Bad Gateway|Service Temporarily Unavailable|Gateway Timeout)/i.test(title || '')),
-                error: {('JetStream.errors?.map(e => e.name + ": " + e.error).join("; ")' if suite == 'JetStream3.0' else "''")}}};
-        """)
+                error: {('JetStream.errors?.map(e => e.benchmark + ": " + e.error).join("; ")' if suite == 'JetStream3.0' else "''")}}};
+        """, timeout=180 if suite == "JetStream3.0" else 45)
         if suite == "Speedometer3.1" and not state["score"]:
             if state["progress"] != last_progress:
                 last_progress = state["progress"]
