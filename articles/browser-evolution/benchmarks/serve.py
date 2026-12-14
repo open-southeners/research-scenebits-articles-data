@@ -6,7 +6,12 @@ from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
 
+class BenchmarkServer(ThreadingHTTPServer):
+    request_queue_size = 128
+
+
 class BenchmarkHandler(SimpleHTTPRequestHandler):
+    protocol_version = "HTTP/1.1"
     def end_headers(self):
         self.send_header("Cross-Origin-Opener-Policy", "same-origin")
         self.send_header("Cross-Origin-Embedder-Policy", "require-corp")
@@ -31,5 +36,5 @@ if __name__ == "__main__":
     parser.add_argument("--port", type=int, default=18726)
     args = parser.parse_args()
     handler = partial(BenchmarkHandler, directory=str(args.directory.resolve(strict=True)))
-    with ThreadingHTTPServer(("127.0.0.1", args.port), handler) as server:
+    with BenchmarkServer(("127.0.0.1", args.port), handler) as server:
         server.serve_forever()

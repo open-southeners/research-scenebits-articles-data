@@ -49,7 +49,7 @@ TARGET = (1440, 840)
 ELEMENT = "element-6066-11e4-a52e-4f735466cecf"
 ORIGIN = "https://browserbench.org"
 DISPLAY = """return {viewport: [innerWidth, innerHeight],
-    screen: [screen.width, screen.height], devicePixelRatio, crossOriginIsolated,
+    screen: [screen.width, screen.height], devicePixelRatio, crossOriginIsolated: globalThis.crossOriginIsolated ?? null,
     visibility: document.visibilityState, focused: document.hasFocus(), userAgent: navigator.userAgent};"""
 
 
@@ -215,15 +215,24 @@ def trial(build, suite, root, log, result):
 def measure(base, route, button, config, suite, result, usage):
     request(base, route + "/element/" + button[ELEMENT] + "/click", {})
     deadline = time.monotonic() + config["limit"]
+    last_progress = None
+    last_change = time.monotonic()
     while time.monotonic() < deadline:
         time.sleep(2)
         state = script(base, route, f"""
             return {{score: {text_expression(config['score'])},
+                progress: {text_expression('#info-progress') if suite == 'Speedometer3.1' else "''"},
                 transport: [document, ...Array.from(document.querySelectorAll('iframe'), frame => frame.contentDocument)]
                     .map(doc => doc?.querySelector('h1')?.textContent.trim())
                     .find(title => /^(?:50[234]) (?:Bad Gateway|Service Temporarily Unavailable|Gateway Timeout)/i.test(title || '')),
                 error: {('JetStream.errors?.map(e => e.name + ": " + e.error).join("; ")' if suite == 'JetStream3.0' else "''")}}};
         """)
+        if suite == "Speedometer3.1" and not state["score"]:
+            if state["progress"] != last_progress:
+                last_progress = state["progress"]
+                last_change = time.monotonic()
+            elif time.monotonic() - last_change > 60:
+                raise TimeoutError(f"Speedometer did not progress for 60 seconds ({last_progress})")
         if state.get("transport"):
             raise BenchmarkError(f"Benchmark resource returned {state['transport']}")
         if state.get("error"):

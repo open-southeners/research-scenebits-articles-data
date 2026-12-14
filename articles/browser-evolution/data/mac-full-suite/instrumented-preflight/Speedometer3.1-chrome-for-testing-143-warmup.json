@@ -1,0 +1,138 @@
+{
+  "suite": "Speedometer3.1",
+  "url": "http://127.0.0.1:18726/Speedometer3.1/",
+  "build": "chrome-for-testing-143",
+  "version": "143.0.7499.42",
+  "round": 0,
+  "phase": "warmup",
+  "setupStartedUtc": "2026-12-14T12:42:01+00:00",
+  "webdriverVersion": "143.0.7499.42",
+  "display": {
+    "crossOriginIsolated": true,
+    "devicePixelRatio": 2,
+    "focused": true,
+    "screen": [
+      1728,
+      1117
+    ],
+    "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/143.0.0.0 Safari/537.36",
+    "viewport": [
+      1440,
+      840
+    ],
+    "visibility": "visible"
+  },
+  "startedUtc": "2026-12-14T12:42:03+00:00",
+  "hardware": {
+    "accounting": "macOS proc_pid_rusage, summed across sampled browser processes",
+    "scope": "WebDriver browser descendants",
+    "sampleIntervalSeconds": 1,
+    "distinctSampledProcesses": 6,
+    "samples": [
+      {
+        "seconds": 0.0,
+        "cpuSeconds": 0.0,
+        "physicalFootprintMiB": 776.37,
+        "residentMiB": 781.41,
+        "sampledProcesses": 6,
+        "identifiedProcesses": 6
+      },
+      {
+        "seconds": 1.006,
+        "cpuSeconds": 1.52856,
+        "physicalFootprintMiB": 1096.77,
+        "residentMiB": 998.83,
+        "sampledProcesses": 6,
+        "identifiedProcesses": 6
+      },
+      {
+        "seconds": 2.009,
+        "cpuSeconds": 3.23637,
+        "physicalFootprintMiB": 1322.81,
+        "residentMiB": 1189.12,
+        "sampledProcesses": 6,
+        "identifiedProcesses": 6
+      },
+      {
+        "seconds": 3.014,
+        "cpuSeconds": 4.89888,
+        "physicalFootprintMiB": 1513.92,
+        "residentMiB": 1363.58,
+        "sampledProcesses": 6,
+        "identifiedProcesses": 6
+      },
+      {
+        "seconds": 4.017,
+        "cpuSeconds": 6.3917,
+        "physicalFootprintMiB": 1791.75,
+        "residentMiB": 1635.08,
+        "sampledProcesses": 6,
+        "identifiedProcesses": 6
+      },
+      {
+        "seconds": 5.022,
+        "cpuSeconds": 7.92971,
+        "physicalFootprintMiB": 1768.7,
+        "residentMiB": 1639.69,
+        "sampledProcesses": 6,
+        "identifiedProcesses": 6
+      },
+      {
+        "seconds": 6.025,
+        "cpuSeconds": 9.52985,
+        "physicalFootprintMiB": 1767.2,
+        "residentMiB": 1643.92,
+        "sampledProcesses": 6,
+        "identifiedProcesses": 6
+      },
+      {
+        "seconds": 7.025,
+        "cpuSeconds": 11.18344,
+        "physicalFootprintMiB": 1777.81,
+        "residentMiB": 1648.41,
+        "sampledProcesses": 6,
+        "identifiedProcesses": 6
+      },
+      {
+        "seconds": 8.031,
+        "cpuSeconds": 12.90022,
+        "physicalFootprintMiB": 1769.09,
+        "residentMiB": 1651.77,
+        "sampledProcesses": 6,
+        "identifiedProcesses": 6
+      },
+      {
+        "seconds": 9.033,
+        "cpuSeconds": 14.57299,
+        "physicalFootprintMiB": 1806.28,
+        "residentMiB": 1657.91,
+        "sampledProcesses": 6,
+        "identifiedProcesses": 6
+      },
+      {
+        "seconds": 10.04,
+        "cpuSeconds": 14.769,
+        "physicalFootprintMiB": 818.76,
+        "residentMiB": 700.78,
+        "sampledProcesses": 5,
+        "identifiedProcesses": 5
+      },
+      {
+        "seconds": 10.122,
+        "cpuSeconds": 14.78962,
+        "physicalFootprintMiB": 818.9,
+        "residentMiB": 700.94,
+        "sampledProcesses": 5,
+        "identifiedProcesses": 5
+      }
+    ],
+    "cpuSeconds": 14.78962,
+    "meanCpuPercent": 146.11,
+    "peakPhysicalFootprintMiB": 1806.28,
+    "medianPhysicalFootprintMiB": 1640.56,
+    "peakResidentMiB": 1657.91
+  },
+  "status": "failed",
+  "error": "sync returned HTTP 500: tab crashed\n  (Session info: chrome=143.0.7499.42)",
+  "finishedUtc": "2026-12-14T12:42:14+00:00"
+}
