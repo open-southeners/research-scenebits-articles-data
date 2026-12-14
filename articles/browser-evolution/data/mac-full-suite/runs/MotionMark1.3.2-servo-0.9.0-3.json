@@ -1,0 +1,30 @@
+{
+  "suite": "MotionMark1.3.2",
+  "url": "http://127.0.0.1:18726/MotionMark1.3.2/",
+  "build": "servo-0.9.0",
+  "version": "0.9.0",
+  "round": 3,
+  "phase": "measured",
+  "setupStartedUtc": "2026-12-14T16:12:49+00:00",
+  "requiredMotionMarkFps": 60,
+  "webdriverVersion": "0.0.1",
+  "display": {
+    "screen": [
+      1728,
+      1117
+    ],
+    "visibility": "visible",
+    "focused": true,
+    "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10.15; rv:153.0) Servo/0.9.0 Firefox/153.0",
+    "devicePixelRatio": 2,
+    "viewport": [
+      1440,
+      840
+    ],
+    "crossOriginIsolated": null
+  },
+  "detectedMotionMarkFps": 45,
+  "status": "failed",
+  "error": "MotionMark detected 45 fps, expected 60 fps",
+  "finishedUtc": "2026-12-14T16:13:08+00:00"
+}
