@@ -1,0 +1,844 @@
+{
+  "suite": "JetStream3.0",
+  "url": "http://127.0.0.1:18726/JetStream3.0/",
+  "build": "chrome-for-testing-159",
+  "version": "159.0.8154.59",
+  "round": 4,
+  "phase": "measured",
+  "setupStartedUtc": "2026-12-14T13:57:25+00:00",
+  "webdriverVersion": "159.0.8154.59",
+  "display": {
+    "crossOriginIsolated": true,
+    "devicePixelRatio": 2,
+    "focused": true,
+    "screen": [
+      1728,
+      1117
+    ],
+    "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36",
+    "viewport": [
+      1440,
+      840
+    ],
+    "visibility": "visible"
+  },
+  "startedUtc": "2026-12-14T13:57:27+00:00",
+  "status": "complete",
+  "displayedScore": "360.54",
+  "score": 360.54,
+  "details": {
+    "benchmarks": [
+      {
+        "name": "zlib-wasm",
+        "score": 145.20147559726294
+      },
+      {
+        "name": "WSL",
+        "score": 7.1123803059173945
+      },
+      {
+        "name": "web-ssr",
+        "score": 209.92853279768443
+      },
+      {
+        "name": "validatorjs",
+        "score": 679.3578507153466
+      },
+      {
+        "name": "UniPoker",
+        "score": 1226.999373535433
+      },
+      {
+        "name": "typescript-lib",
+        "score": 10.684331419251565
+      },
+      {
+        "name": "tsf-wasm",
+        "score": 306.9838150434721
+      },
+      {
+        "name": "transformersjs-bert-wasm",
+        "score": 94.10665370042472
+      },
+      {
+        "name": "threejs",
+        "score": 118.9896194412131
+      },
+      {
+        "name": "sync-fs",
+        "score": 721.2422188075324
+      },
+      {
+        "name": "Sunspider",
+        "score": 1326.4020703869978
+      },
+      {
+        "name": "stanford-crypto-sha256",
+        "score": 1517.8310258334413
+      },
+      {
+        "name": "stanford-crypto-pbkdf2",
+        "score": 1627.2115769221402
+      },
+      {
+        "name": "stanford-crypto-aes",
+        "score": 536.7003005515492
+      },
+      {
+        "name": "sqlite3-wasm",
+        "score": 124.42403922925932
+      },
+      {
+        "name": "splay",
+        "score": 431.7329132511409
+      },
+      {
+        "name": "source-map-wtb",
+        "score": 576.1797105073917
+      },
+      {
+        "name": "segmentation",
+        "score": 112.9032790889309
+      },
+      {
+        "name": "richards-wasm",
+        "score": 389.4212730442074
+      },
+      {
+        "name": "richards",
+        "score": 1564.5945980434506
+      },
+      {
+        "name": "regexp-octane",
+        "score": 984.8613917125614
+      },
+      {
+        "name": "raytrace-public-class-fields",
+        "score": 803.0005375387781
+      },
+      {
+        "name": "raytrace-private-class-fields",
+        "score": 785.616298420803
+      },
+      {
+        "name": "raytrace",
+        "score": 932.7513018095815
+      },
+      {
+        "name": "proxy-vue",
+        "score": 1420.330024435766
+      },
+      {
+        "name": "proxy-mobx",
+        "score": 2782.8609412307687
+      },
+      {
+        "name": "prismjs-startup-es6",
+        "score": 640.9076925492452
+      },
+      {
+        "name": "prettier-wtb",
+        "score": 143.495114822853
+      },
+      {
+        "name": "postcss-wtb",
+        "score": 69.08086371218447
+      },
+      {
+        "name": "pdfjs",
+        "score": 459.2441869446722
+      },
+      {
+        "name": "OfflineAssembler",
+        "score": 453.87780805709673
+      },
+      {
+        "name": "octane-code-load",
+        "score": 1013.7548460345104
+      },
+      {
+        "name": "navier-stokes",
+        "score": 1152.0331770047553
+      },
+      {
+        "name": "multi-inspector-code-load",
+        "score": 709.6968563204454
+      },
+      {
+        "name": "mobx-startup",
+        "score": 375.199782938082
+      },
+      {
+        "name": "ML",
+        "score": 224.48448526799987
+      },
+      {
+        "name": "mandreel",
+        "score": 226.20525453821716
+      },
+      {
+        "name": "lazy-collections",
+        "score": 409.73438801017824
+      },
+      {
+        "name": "Kotlin-compose-wasm",
+        "score": 10.929756283901494
+      },
+      {
+        "name": "json-stringify-inspector",
+        "score": 1127.430888118734
+      },
+      {
+        "name": "json-parse-inspector",
+        "score": 674.3153651637933
+      },
+      {
+        "name": "jsdom-d3-startup",
+        "score": 23.650677126254724
+      },
+      {
+        "name": "js-tokens",
+        "score": 487.27216683961024
+      },
+      {
+        "name": "j2cl-box2d-wasm",
+        "score": 308.7252528612542
+      },
+      {
+        "name": "hash-map",
+        "score": 1147.4102415422824
+      },
+      {
+        "name": "gbemu",
+        "score": 269.13777019175996
+      },
+      {
+        "name": "gaussian-blur",
+        "score": 726.8320466205402
+      },
+      {
+        "name": "FlightPlanner",
+        "score": 1879.9101715594568
+      },
+      {
+        "name": "first-inspector-code-load",
+        "score": 427.4160643229847
+      },
+      {
+        "name": "esprima-next-wtb",
+        "score": 173.05052336685543
+      },
+      {
+        "name": "espree-wtb",
+        "score": 152.45347118619375
+      },
+      {
+        "name": "earley-boyer",
+        "score": 1477.0832014444645
+      },
+      {
+        "name": "doxbee-promise",
+        "score": 1045.1369767748563
+      },
+      {
+        "name": "doxbee-async",
+        "score": 1752.80446088169
+      },
+      {
+        "name": "dotnet-interp-wasm",
+        "score": 22.358693120139808
+      },
+      {
+        "name": "dotnet-aot-wasm",
+        "score": 54.473623450696856
+      },
+      {
+        "name": "delta-blue",
+        "score": 2751.961218379817
+      },
+      {
+        "name": "Dart-flute-todomvc-wasm",
+        "score": 79.07139140179412
+      },
+      {
+        "name": "crypto",
+        "score": 2231.0587154109944
+      },
+      {
+        "name": "chai-wtb",
+        "score": 383.19312655606745
+      },
+      {
+        "name": "cdjs",
+        "score": 444.1218633288761
+      },
+      {
+        "name": "Box2D",
+        "score": 843.005908320652
+      },
+      {
+        "name": "bomb-workers",
+        "score": 225.6778468489941
+      },
+      {
+        "name": "bigint-noble-ed25519",
+        "score": 276.50263021836935
+      },
+      {
+        "name": "Basic",
+        "score": 1644.5466534404152
+      },
+      {
+        "name": "babylonjs-startup-es6",
+        "score": 42.687721138016315
+      },
+      {
+        "name": "babylonjs-scene-es6",
+        "score": 114.10864628041622
+      },
+      {
+        "name": "babylon-wtb",
+        "score": 162.9127510408675
+      },
+      {
+        "name": "Babylon",
+        "score": 1723.6150827929202
+      },
+      {
+        "name": "babel-wtb",
+        "score": 247.11231779491774
+      },
+      {
+        "name": "babel-minify-wtb",
+        "score": 182.90183098728937
+      },
+      {
+        "name": "async-fs",
+        "score": 614.8913351440227
+      },
+      {
+        "name": "argon2-wasm",
+        "score": 311.1875238550921
+      },
+      {
+        "name": "Air",
+        "score": 1026.8239036741622
+      },
+      {
+        "name": "ai-astar",
+        "score": 1256.8133555356153
+      },
+      {
+        "name": "acorn-wtb",
+        "score": 106.97900576900321
+      },
+      {
+        "name": "8bitbench-wasm",
+        "score": 40.39916724694661
+      }
+    ],
+    "errors": []
+  },
+  "hardware": {
+    "accounting": "macOS proc_pid_rusage, summed across sampled browser processes",
+    "scope": "WebDriver browser descendants",
+    "sampleIntervalSeconds": 1,
+    "distinctSampledProcesses": 9,
+    "samples": [
+      {
+        "seconds": 0.001,
+        "cpuSeconds": 0.0,
+        "physicalFootprintMiB": 1035.54,
+        "residentMiB": 1117.47,
+        "sampledProcesses": 9,
+        "identifiedProcesses": 9
+      },
+      {
+        "seconds": 1.009,
+        "cpuSeconds": 1.06397,
+        "physicalFootprintMiB": 1061.98,
+        "residentMiB": 1096.55,
+        "sampledProcesses": 8,
+        "identifiedProcesses": 8
+      },
+      {
+        "seconds": 2.017,
+        "cpuSeconds": 2.65024,
+        "physicalFootprintMiB": 1321.96,
+        "residentMiB": 1349.78,
+        "sampledProcesses": 8,
+        "identifiedProcesses": 8
+      },
+      {
+        "seconds": 3.027,
+        "cpuSeconds": 4.15485,
+        "physicalFootprintMiB": 1012.98,
+        "residentMiB": 1496.95,
+        "sampledProcesses": 8,
+        "identifiedProcesses": 8
+      },
+      {
+        "seconds": 4.038,
+        "cpuSeconds": 5.50194,
+        "physicalFootprintMiB": 1272.04,
+        "residentMiB": 1597.25,
+        "sampledProcesses": 8,
+        "identifiedProcesses": 8
+      },
+      {
+        "seconds": 5.042,
+        "cpuSeconds": 6.93468,
+        "physicalFootprintMiB": 1276.89,
+        "residentMiB": 1640.02,
+        "sampledProcesses": 8,
+        "identifiedProcesses": 8
+      },
+      {
+        "seconds": 6.05,
+        "cpuSeconds": 8.47651,
+        "physicalFootprintMiB": 1486.53,
+        "residentMiB": 1907.97,
+        "sampledProcesses": 8,
+        "identifiedProcesses": 8
+      },
+      {
+        "seconds": 7.061,
+        "cpuSeconds": 9.96776,
+        "physicalFootprintMiB": 1612.43,
+        "residentMiB": 2127.58,
+        "sampledProcesses": 8,
+        "identifiedProcesses": 8
+      },
+      {
+        "seconds": 8.071,
+        "cpuSeconds": 11.15169,
+        "physicalFootprintMiB": 1654.23,
+        "residentMiB": 2153.34,
+        "sampledProcesses": 8,
+        "identifiedProcesses": 8
+      },
+      {
+        "seconds": 9.082,
+        "cpuSeconds": 12.16949,
+        "physicalFootprintMiB": 1252.43,
+        "residentMiB": 2152.89,
+        "sampledProcesses": 8,
+        "identifiedProcesses": 8
+      },
+      {
+        "seconds": 10.092,
+        "cpuSeconds": 13.31012,
+        "physicalFootprintMiB": 1679.15,
+        "residentMiB": 2193.78,
+        "sampledProcesses": 8,
+        "identifiedProcesses": 8
+      },
+      {
+        "seconds": 11.102,
+        "cpuSeconds": 14.36044,
+        "physicalFootprintMiB": 1307.84,
+        "residentMiB": 2254.98,
+        "sampledProcesses": 8,
+        "identifiedProcesses": 8
+      },
+      {
+        "seconds": 12.109,
+        "cpuSeconds": 15.39582,
+        "physicalFootprintMiB": 1264.23,
+        "residentMiB": 2220.86,
+        "sampledProcesses": 8,
+        "identifiedProcesses": 8
+      },
+      {
+        "seconds": 13.119,
+        "cpuSeconds": 16.50352,
+        "physicalFootprintMiB": 1278.64,
+        "residentMiB": 2222.56,
+        "sampledProcesses": 8,
+        "identifiedProcesses": 8
+      },
+      {
+        "seconds": 14.129,
+        "cpuSeconds": 17.58034,
+        "physicalFootprintMiB": 1266.12,
+        "residentMiB": 2225.86,
+        "sampledProcesses": 8,
+        "identifiedProcesses": 8
+      },
+      {
+        "seconds": 15.134,
+        "cpuSeconds": 18.89557,
+        "physicalFootprintMiB": 1588.43,
+        "residentMiB": 2139.78,
+        "sampledProcesses": 8,
+        "identifiedProcesses": 8
+      },
+      {
+        "seconds": 16.144,
+        "cpuSeconds": 20.09358,
+        "physicalFootprintMiB": 1310.7,
+        "residentMiB": 1880.77,
+        "sampledProcesses": 8,
+        "identifiedProcesses": 8
+      },
+      {
+        "seconds": 17.154,
+        "cpuSeconds": 22.24056,
+        "physicalFootprintMiB": 1618.06,
+        "residentMiB": 2196.31,
+        "sampledProcesses": 8,
+        "identifiedProcesses": 8
+      },
+      {
+        "seconds": 18.159,
+        "cpuSeconds": 24.59198,
+        "physicalFootprintMiB": 1598.53,
+        "residentMiB": 2271.31,
+        "sampledProcesses": 8,
+        "identifiedProcesses": 8
+      },
+      {
+        "seconds": 19.169,
+        "cpuSeconds": 26.30625,
+        "physicalFootprintMiB": 1209.64,
+        "residentMiB": 2275.7,
+        "sampledProcesses": 8,
+        "identifiedProcesses": 8
+      },
+      {
+        "seconds": 20.179,
+        "cpuSeconds": 27.54096,
+        "physicalFootprintMiB": 1589.17,
+        "residentMiB": 2270.86,
+        "sampledProcesses": 8,
+        "identifiedProcesses": 8
+      },
+      {
+        "seconds": 21.19,
+        "cpuSeconds": 28.61564,
+        "physicalFootprintMiB": 1583.29,
+        "residentMiB": 2265.98,
+        "sampledProcesses": 8,
+        "identifiedProcesses": 8
+      },
+      {
+        "seconds": 22.2,
+        "cpuSeconds": 29.69402,
+        "physicalFootprintMiB": 1561.85,
+        "residentMiB": 2115.66,
+        "sampledProcesses": 6,
+        "identifiedProcesses": 6
+      },
+      {
+        "seconds": 23.209,
+        "cpuSeconds": 31.19003,
+        "physicalFootprintMiB": 1580.78,
+        "residentMiB": 2125.45,
+        "sampledProcesses": 6,
+        "identifiedProcesses": 6
+      },
+      {
+        "seconds": 24.217,
+        "cpuSeconds": 33.11962,
+        "physicalFootprintMiB": 1290.63,
+        "residentMiB": 1840.5,
+        "sampledProcesses": 6,
+        "identifiedProcesses": 6
+      },
+      {
+        "seconds": 25.225,
+        "cpuSeconds": 34.42416,
+        "physicalFootprintMiB": 1375.23,
+        "residentMiB": 1903.92,
+        "sampledProcesses": 6,
+        "identifiedProcesses": 6
+      },
+      {
+        "seconds": 26.236,
+        "cpuSeconds": 35.73008,
+        "physicalFootprintMiB": 1392.18,
+        "residentMiB": 1927.72,
+        "sampledProcesses": 6,
+        "identifiedProcesses": 6
+      },
+      {
+        "seconds": 27.246,
+        "cpuSeconds": 36.8404,
+        "physicalFootprintMiB": 1394.76,
+        "residentMiB": 2404.98,
+        "sampledProcesses": 6,
+        "identifiedProcesses": 6
+      },
+      {
+        "seconds": 28.25,
+        "cpuSeconds": 38.53866,
+        "physicalFootprintMiB": 1467.74,
+        "residentMiB": 2485.06,
+        "sampledProcesses": 6,
+        "identifiedProcesses": 6
+      },
+      {
+        "seconds": 29.261,
+        "cpuSeconds": 39.63114,
+        "physicalFootprintMiB": 1459.57,
+        "residentMiB": 2495.5,
+        "sampledProcesses": 6,
+        "identifiedProcesses": 6
+      },
+      {
+        "seconds": 30.271,
+        "cpuSeconds": 40.74733,
+        "physicalFootprintMiB": 1416.25,
+        "residentMiB": 2530.08,
+        "sampledProcesses": 6,
+        "identifiedProcesses": 6
+      },
+      {
+        "seconds": 31.275,
+        "cpuSeconds": 41.83274,
+        "physicalFootprintMiB": 1487.65,
+        "residentMiB": 2531.84,
+        "sampledProcesses": 6,
+        "identifiedProcesses": 6
+      },
+      {
+        "seconds": 32.286,
+        "cpuSeconds": 43.1779,
+        "physicalFootprintMiB": 1686.51,
+        "residentMiB": 2670.92,
+        "sampledProcesses": 6,
+        "identifiedProcesses": 6
+      },
+      {
+        "seconds": 33.296,
+        "cpuSeconds": 45.18475,
+        "physicalFootprintMiB": 1428.59,
+        "residentMiB": 2728.64,
+        "sampledProcesses": 6,
+        "identifiedProcesses": 6
+      },
+      {
+        "seconds": 34.3,
+        "cpuSeconds": 46.68992,
+        "physicalFootprintMiB": 1840.34,
+        "residentMiB": 2929.81,
+        "sampledProcesses": 6,
+        "identifiedProcesses": 6
+      },
+      {
+        "seconds": 35.311,
+        "cpuSeconds": 48.07877,
+        "physicalFootprintMiB": 1976.07,
+        "residentMiB": 3099.22,
+        "sampledProcesses": 6,
+        "identifiedProcesses": 6
+      },
+      {
+        "seconds": 36.317,
+        "cpuSeconds": 49.5482,
+        "physicalFootprintMiB": 1757.53,
+        "residentMiB": 3258.7,
+        "sampledProcesses": 6,
+        "identifiedProcesses": 6
+      },
+      {
+        "seconds": 37.325,
+        "cpuSeconds": 51.35627,
+        "physicalFootprintMiB": 1574.51,
+        "residentMiB": 3100.89,
+        "sampledProcesses": 6,
+        "identifiedProcesses": 6
+      },
+      {
+        "seconds": 38.334,
+        "cpuSeconds": 52.59734,
+        "physicalFootprintMiB": 1957.0,
+        "residentMiB": 3086.89,
+        "sampledProcesses": 6,
+        "identifiedProcesses": 6
+      },
+      {
+        "seconds": 39.344,
+        "cpuSeconds": 53.74776,
+        "physicalFootprintMiB": 1976.59,
+        "residentMiB": 3103.53,
+        "sampledProcesses": 6,
+        "identifiedProcesses": 6
+      },
+      {
+        "seconds": 40.35,
+        "cpuSeconds": 54.96177,
+        "physicalFootprintMiB": 2044.75,
+        "residentMiB": 3144.98,
+        "sampledProcesses": 6,
+        "identifiedProcesses": 6
+      },
+      {
+        "seconds": 41.361,
+        "cpuSeconds": 56.01132,
+        "physicalFootprintMiB": 2049.45,
+        "residentMiB": 3164.06,
+        "sampledProcesses": 6,
+        "identifiedProcesses": 6
+      },
+      {
+        "seconds": 42.367,
+        "cpuSeconds": 57.08311,
+        "physicalFootprintMiB": 2178.43,
+        "residentMiB": 3289.78,
+        "sampledProcesses": 6,
+        "identifiedProcesses": 6
+      },
+      {
+        "seconds": 43.373,
+        "cpuSeconds": 58.25191,
+        "physicalFootprintMiB": 2304.12,
+        "residentMiB": 3437.11,
+        "sampledProcesses": 6,
+        "identifiedProcesses": 6
+      },
+      {
+        "seconds": 44.384,
+        "cpuSeconds": 59.64848,
+        "physicalFootprintMiB": 2342.31,
+        "residentMiB": 3455.53,
+        "sampledProcesses": 6,
+        "identifiedProcesses": 6
+      },
+      {
+        "seconds": 45.389,
+        "cpuSeconds": 61.04416,
+        "physicalFootprintMiB": 2386.93,
+        "residentMiB": 3521.34,
+        "sampledProcesses": 6,
+        "identifiedProcesses": 6
+      },
+      {
+        "seconds": 46.392,
+        "cpuSeconds": 62.05494,
+        "physicalFootprintMiB": 2002.87,
+        "residentMiB": 3544.62,
+        "sampledProcesses": 6,
+        "identifiedProcesses": 6
+      },
+      {
+        "seconds": 47.402,
+        "cpuSeconds": 63.37221,
+        "physicalFootprintMiB": 2324.28,
+        "residentMiB": 3497.94,
+        "sampledProcesses": 6,
+        "identifiedProcesses": 6
+      },
+      {
+        "seconds": 48.409,
+        "cpuSeconds": 64.68681,
+        "physicalFootprintMiB": 1894.31,
+        "residentMiB": 3045.97,
+        "sampledProcesses": 6,
+        "identifiedProcesses": 6
+      },
+      {
+        "seconds": 49.417,
+        "cpuSeconds": 66.04094,
+        "physicalFootprintMiB": 1501.68,
+        "residentMiB": 3047.03,
+        "sampledProcesses": 6,
+        "identifiedProcesses": 6
+      },
+      {
+        "seconds": 50.425,
+        "cpuSeconds": 67.25305,
+        "physicalFootprintMiB": 1916.26,
+        "residentMiB": 3060.36,
+        "sampledProcesses": 6,
+        "identifiedProcesses": 6
+      },
+      {
+        "seconds": 51.436,
+        "cpuSeconds": 73.35541,
+        "physicalFootprintMiB": 2027.07,
+        "residentMiB": 3174.97,
+        "sampledProcesses": 6,
+        "identifiedProcesses": 6
+      },
+      {
+        "seconds": 52.441,
+        "cpuSeconds": 81.99753,
+        "physicalFootprintMiB": 1734.67,
+        "residentMiB": 3275.84,
+        "sampledProcesses": 6,
+        "identifiedProcesses": 6
+      },
+      {
+        "seconds": 53.442,
+        "cpuSeconds": 84.04911,
+        "physicalFootprintMiB": 2165.81,
+        "residentMiB": 3404.92,
+        "sampledProcesses": 6,
+        "identifiedProcesses": 6
+      },
+      {
+        "seconds": 54.452,
+        "cpuSeconds": 85.13797,
+        "physicalFootprintMiB": 1788.37,
+        "residentMiB": 3414.28,
+        "sampledProcesses": 6,
+        "identifiedProcesses": 6
+      },
+      {
+        "seconds": 55.463,
+        "cpuSeconds": 86.63607,
+        "physicalFootprintMiB": 2309.61,
+        "residentMiB": 3537.09,
+        "sampledProcesses": 6,
+        "identifiedProcesses": 6
+      },
+      {
+        "seconds": 56.467,
+        "cpuSeconds": 88.08014,
+        "physicalFootprintMiB": 2403.53,
+        "residentMiB": 3616.84,
+        "sampledProcesses": 6,
+        "identifiedProcesses": 6
+      },
+      {
+        "seconds": 57.475,
+        "cpuSeconds": 89.26128,
+        "physicalFootprintMiB": 2448.28,
+        "residentMiB": 3658.08,
+        "sampledProcesses": 6,
+        "identifiedProcesses": 6
+      },
+      {
+        "seconds": 58.486,
+        "cpuSeconds": 90.90162,
+        "physicalFootprintMiB": 2256.57,
+        "residentMiB": 3482.78,
+        "sampledProcesses": 6,
+        "identifiedProcesses": 6
+      },
+      {
+        "seconds": 59.492,
+        "cpuSeconds": 91.96369,
+        "physicalFootprintMiB": 2253.14,
+        "residentMiB": 3494.06,
+        "sampledProcesses": 6,
+        "identifiedProcesses": 6
+      },
+      {
+        "seconds": 60.376,
+        "cpuSeconds": 92.87115,
+        "physicalFootprintMiB": 2059.97,
+        "residentMiB": 3498.0,
+        "sampledProcesses": 6,
+        "identifiedProcesses": 6
+      }
+    ],
+    "cpuSeconds": 92.87115,
+    "meanCpuPercent": 153.82,
+    "peakPhysicalFootprintMiB": 2448.28,
+    "medianPhysicalFootprintMiB": 1598.53,
+    "peakResidentMiB": 3658.08
+  },
+  "finishedUtc": "2026-12-14T13:58:27+00:00"
+}

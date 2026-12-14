@@ -1,0 +1,138 @@
+{
+  "suite": "JetStream3.0",
+  "url": "http://127.0.0.1:18726/JetStream3.0/",
+  "build": "servo-0.9.0",
+  "version": "0.9.0",
+  "round": 0,
+  "phase": "warmup",
+  "setupStartedUtc": "2026-12-14T13:17:58+00:00",
+  "webdriverVersion": "0.0.1",
+  "display": {
+    "crossOriginIsolated": null,
+    "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10.15; rv:153.0) Servo/0.9.0 Firefox/153.0",
+    "devicePixelRatio": 2,
+    "viewport": [
+      1440,
+      840
+    ],
+    "screen": [
+      1728,
+      1117
+    ],
+    "visibility": "visible",
+    "focused": true
+  },
+  "startedUtc": "2026-12-14T13:18:00+00:00",
+  "hardware": {
+    "accounting": "macOS proc_pid_rusage, summed across sampled browser processes",
+    "scope": "Integrated servoshell browser and children",
+    "sampleIntervalSeconds": 1,
+    "distinctSampledProcesses": 1,
+    "samples": [
+      {
+        "seconds": 0.0,
+        "cpuSeconds": 0.0,
+        "physicalFootprintMiB": 1661.27,
+        "residentMiB": 1099.94,
+        "sampledProcesses": 1,
+        "identifiedProcesses": 1
+      },
+      {
+        "seconds": 1.006,
+        "cpuSeconds": 1.01845,
+        "physicalFootprintMiB": 1679.88,
+        "residentMiB": 1121.39,
+        "sampledProcesses": 1,
+        "identifiedProcesses": 1
+      },
+      {
+        "seconds": 2.008,
+        "cpuSeconds": 2.04781,
+        "physicalFootprintMiB": 1859.59,
+        "residentMiB": 1298.92,
+        "sampledProcesses": 1,
+        "identifiedProcesses": 1
+      },
+      {
+        "seconds": 3.013,
+        "cpuSeconds": 3.11276,
+        "physicalFootprintMiB": 1502.39,
+        "residentMiB": 1479.16,
+        "sampledProcesses": 1,
+        "identifiedProcesses": 1
+      },
+      {
+        "seconds": 4.016,
+        "cpuSeconds": 4.17553,
+        "physicalFootprintMiB": 1513.88,
+        "residentMiB": 1495.72,
+        "sampledProcesses": 1,
+        "identifiedProcesses": 1
+      },
+      {
+        "seconds": 5.021,
+        "cpuSeconds": 5.23199,
+        "physicalFootprintMiB": 1518.8,
+        "residentMiB": 1500.62,
+        "sampledProcesses": 1,
+        "identifiedProcesses": 1
+      },
+      {
+        "seconds": 6.027,
+        "cpuSeconds": 6.26746,
+        "physicalFootprintMiB": 1519.55,
+        "residentMiB": 1501.36,
+        "sampledProcesses": 1,
+        "identifiedProcesses": 1
+      },
+      {
+        "seconds": 7.032,
+        "cpuSeconds": 7.35814,
+        "physicalFootprintMiB": 1970.02,
+        "residentMiB": 1529.22,
+        "sampledProcesses": 1,
+        "identifiedProcesses": 1
+      },
+      {
+        "seconds": 8.033,
+        "cpuSeconds": 8.45725,
+        "physicalFootprintMiB": 2021.28,
+        "residentMiB": 1580.75,
+        "sampledProcesses": 1,
+        "identifiedProcesses": 1
+      },
+      {
+        "seconds": 9.038,
+        "cpuSeconds": 9.61407,
+        "physicalFootprintMiB": 2100.21,
+        "residentMiB": 1643.77,
+        "sampledProcesses": 1,
+        "identifiedProcesses": 1
+      },
+      {
+        "seconds": 10.041,
+        "cpuSeconds": 10.8433,
+        "physicalFootprintMiB": 2133.19,
+        "residentMiB": 1680.33,
+        "sampledProcesses": 1,
+        "identifiedProcesses": 1
+      },
+      {
+        "seconds": 10.624,
+        "cpuSeconds": 11.18642,
+        "physicalFootprintMiB": 2307.38,
+        "residentMiB": 1879.64,
+        "sampledProcesses": 1,
+        "identifiedProcesses": 1
+      }
+    ],
+    "cpuSeconds": 11.18642,
+    "meanCpuPercent": 105.29,
+    "peakPhysicalFootprintMiB": 2307.38,
+    "medianPhysicalFootprintMiB": 1769.7350000000001,
+    "peakResidentMiB": 1879.64
+  },
+  "status": "failed",
+  "error": "transformersjs-bert-wasm: Error: no available backend found. ERR: [wasm] LinkError: shared memory is disabled",
+  "finishedUtc": "2026-12-14T13:18:20+00:00"
+}
