@@ -205,6 +205,12 @@ def trial(build, suite, root, log, result):
         if suite == "JetStream3.0":
             with suppress(DriverError):
                 request(base, route + "/timeouts", {"script": 175000})
+        if suite == "MotionMark1.3.2" and result.get("requiredMotionMarkFps"):
+            detected_fps = script(base, route, "return benchmarkController.benchmarkDefaultParameters['frame-rate'];")
+            result["detectedMotionMarkFps"] = detected_fps
+            required_fps = result["requiredMotionMarkFps"]
+            if detected_fps != required_fps:
+                raise BenchmarkError(f"MotionMark detected {detected_fps} fps, expected {required_fps} fps")
         button = request(base, route + "/element", {"using": "css selector", "value": selector})
         usage = MacUsage(driver_pid, build["browser"])
         usage.start()
@@ -271,6 +277,7 @@ def main():
     parser.add_argument("--build", action="append", required=True, help="Build id, repeat as needed")
     parser.add_argument("--suite", action="append", choices=SUITES)
     parser.add_argument("--rounds", type=int, default=5)
+    parser.add_argument("--motionmark-fps", type=int, help="Require the detected MotionMark target")
     parser.add_argument("--origin", default=ORIGIN, help="Official or loopback benchmark origin")
     parser.add_argument("--measured-start", type=int, default=1)
     parser.add_argument("--skip-warmup", action="store_true")
@@ -304,6 +311,8 @@ def main():
                     "phase": "warmup" if index == 0 else "measured",
                     "setupStartedUtc": now(),
                 }
+                if suite == "MotionMark1.3.2" and args.motionmark_fps:
+                    result["requiredMotionMarkFps"] = args.motionmark_fps
                 try:
                     trial(build, suite, args.root, args.logs / f"{key}.log", result)
                 except (DriverError, BenchmarkError, OSError, TypeError, KeyError) as error:

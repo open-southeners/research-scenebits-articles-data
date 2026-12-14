@@ -10,7 +10,7 @@ The study uses unmodified BrowserBench defaults with a headed browser, a 1440 ×
 
 The trial records capture viewport, display size, device pixel ratio, visible state at setup, start and finish times in UTC, and the score shown by the suite. Speedometer JSON metrics are retained when the browser can export them. JetStream details record individual workload scores, and MotionMark details record the suite-selected screen class, frame-rate label, and displayed subtest rows. Background workload and GPU temperature were not controlled continuously. The runner records any viewport-size difference if a browser’s automation cannot reach the target.
 
-The summary counts five measured trials as the target and excludes warm-ups from statistics. An unattempted trial is pending unless a documented preflight issue blocks that build. The historical Servo nightly reported the page as hidden even with a focused window, so the 2025 Servo performance cells are blocked. Its archived HTML/CSS evidence is available in the article. A failed trial or timeout has a record and an error. [Retried attempts](run-retries/) retain the original records separately from the measured slots. JetStream allows a longer score wait because individual workloads can occupy a browser’s process for over 30 seconds. Read incomplete medians with their sample size. Compare MotionMark scores at the same target refresh rate and screen class.
+The summary counts five measured trials as the target and excludes warm-ups from statistics. An unattempted trial is pending unless a documented preflight issue blocks that build. The historical Servo nightly reported the page as hidden even with a focused window, so the 2025 Servo performance cells are blocked. Its archived HTML/CSS evidence is available in the article. A failed trial or timeout has a record and an error. When setup stops before the start action, there is no timed hardware sample. [Retried attempts](run-retries/) retain the original records separately from the measured slots. JetStream allows a longer score wait because individual workloads can occupy a browser’s process for over 30 seconds. Read incomplete medians with their sample size. The measured MotionMark study uses the Mac’s built-in display at a fixed 60 Hz. The runner requires the benchmark to detect 60 fps before each trial. Under ProMotion, the adaptive warm-ups detected 120 fps in Chrome and 60 fps in Safari, so those records remain in the [adaptive-refresh preflight](motionmark-adaptive-preflight/). Compare MotionMark scores at the same target refresh rate and screen class. [WebKit’s frame-rate guidance](https://webkit.org/blog/14908/motionmark-1-3/)
 
 ## CPU and memory
 
@@ -22,7 +22,7 @@ The Chrome, Firefox and Ladybird measurements track browser processes descended 
 
 ## Reproduce
 
-From the article folder, use a local directory containing the official browser archives, executables, and drivers listed in the [build definitions](../../benchmarks/mac-builds.json). Change the build definition paths to match the local installation when needed. Extract the pinned benchmark assets into the suite-named subdirectories listed in [the source manifest](suite-sources.csv). Start the local server in a separate terminal. Run one of each benchmark per warm-up and five measured rounds by default, using any combination of build IDs. Existing trial filenames are kept so the run can resume.
+From the article folder, use a local directory containing the official browser archives, executables, and drivers listed in the [build definitions](../../benchmarks/mac-builds.json). Change the build definition paths to match the local installation when needed. For MotionMark, select 60 Hz on the test display before running the measurements. Extract the pinned benchmark assets into the suite-named subdirectories listed in [the source manifest](suite-sources.csv). Start the local server in a separate terminal. Run one of each benchmark per warm-up and five measured rounds by default, using any combination of build IDs. Existing trial filenames are kept so the run can resume.
 
 ```sh
 python3 benchmarks/serve.py /path/to/benchmark-suites --port 18726
@@ -32,6 +32,7 @@ python3 benchmarks/serve.py /path/to/benchmark-suites --port 18726
 caffeinate -dis python3 benchmarks/run.py \
   --root /path/to/benchmark-builds \
   --origin http://127.0.0.1:18726 \
+  --motionmark-fps 60 \
   --output data/mac-full-suite/runs \
   --logs /path/to/bench-driver-logs \
   --build ladybird-2026.50.2 --build servo-0.9.0
