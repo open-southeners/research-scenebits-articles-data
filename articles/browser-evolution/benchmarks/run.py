@@ -231,6 +231,8 @@ def measure(base, route, button, config, suite, result, usage):
         state = script(base, route, f"""
             return {{score: {text_expression(config['score'])},
                 progress: {text_expression('#info-progress') if suite == 'Speedometer3.1' else "''"},
+                motionmarkFrame: document.querySelector('#test-container iframe')?.getAttribute('src'),
+                visibility: document.visibilityState, focused: document.hasFocus(),
                 transport: [document, ...Array.from(document.querySelectorAll('iframe'), frame => frame.contentDocument)]
                     .map(doc => doc?.querySelector('h1')?.textContent.trim())
                     .find(title => /^(?:50[234]) (?:Bad Gateway|Service Temporarily Unavailable|Gateway Timeout)/i.test(title || '')),
@@ -242,6 +244,12 @@ def measure(base, route, button, config, suite, result, usage):
                 last_change = time.monotonic()
             elif time.monotonic() - last_change > 60:
                 raise TimeoutError(f"Speedometer did not progress for 60 seconds ({last_progress})")
+        if suite == "MotionMark1.3.2":
+            progress = result.setdefault("progress", [])
+            frame = state.get("motionmarkFrame")
+            if not progress or progress[-1]["workload"] != frame:
+                progress.append({"workload": frame, "observedUtc": now(),
+                                 "visibility": state["visibility"], "focused": state["focused"]})
         if state.get("transport"):
             raise BenchmarkError(f"Benchmark resource returned {state['transport']}")
         if state.get("error"):
@@ -278,6 +286,8 @@ def main():
     parser.add_argument("--suite", action="append", choices=SUITES)
     parser.add_argument("--rounds", type=int, default=5)
     parser.add_argument("--motionmark-fps", type=int, help="Require the detected MotionMark target")
+    parser.add_argument("--motionmark-display-mode", choices=("fixed-60-hz", "ProMotion"),
+                        help="Record the observed macOS display setting")
     parser.add_argument("--origin", default=ORIGIN, help="Official or loopback benchmark origin")
     parser.add_argument("--measured-start", type=int, default=1)
     parser.add_argument("--skip-warmup", action="store_true")
@@ -311,8 +321,11 @@ def main():
                     "phase": "warmup" if index == 0 else "measured",
                     "setupStartedUtc": now(),
                 }
-                if suite == "MotionMark1.3.2" and args.motionmark_fps:
-                    result["requiredMotionMarkFps"] = args.motionmark_fps
+                if suite == "MotionMark1.3.2":
+                    if args.motionmark_fps:
+                        result["requiredMotionMarkFps"] = args.motionmark_fps
+                    if args.motionmark_display_mode:
+                        result["motionmarkDisplayMode"] = args.motionmark_display_mode
                 try:
                     trial(build, suite, args.root, args.logs / f"{key}.log", result)
                 except (DriverError, BenchmarkError, OSError, TypeError, KeyError) as error:

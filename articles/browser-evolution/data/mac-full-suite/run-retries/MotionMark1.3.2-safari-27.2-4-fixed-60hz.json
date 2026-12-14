@@ -1,0 +1,13 @@
+{
+  "suite": "MotionMark1.3.2",
+  "url": "http://127.0.0.1:18726/MotionMark1.3.2/",
+  "build": "safari-27.2",
+  "version": "27.2",
+  "round": 4,
+  "phase": "measured",
+  "setupStartedUtc": "2026-12-14T16:46:40+00:00",
+  "requiredMotionMarkFps": 60,
+  "status": "failed",
+  "error": "session returned HTTP 500: Could not create a session: The session timed out while connecting to a Safari instance. The following asynchronous operation timed out: Finding or launching a compatible local Safari and waiting for its RWIApplication to appear and become ready.",
+  "finishedUtc": "2026-12-14T16:47:10+00:00"
+}

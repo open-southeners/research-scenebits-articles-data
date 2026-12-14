@@ -23,7 +23,8 @@ def main():
     blocked = set()
     if checked.exists():
         with checked.open(newline="", encoding="utf-8") as file:
-            blocked = {row["build"] for row in csv.DictReader(file) if row["status"] == "blocked"}
+            blocked = {(row["build"], row["scope"] if row["scope"] in SUITES else None)
+                       for row in csv.DictReader(file) if row["status"] == "blocked"}
     for path in sorted((args.folder / "runs").glob("*.json")):
         row = json.loads(path.read_text())
         if row["phase"] == "measured":
@@ -52,7 +53,9 @@ def main():
                     return round(median(numbers), 3) if numbers else ""
 
                 remaining = EXPECTED - len(rows)
-                blocked_trials = remaining if build["id"] in blocked else 0
+                blocked_trials = remaining if (
+                    (build["id"], None) in blocked or (build["id"], suite) in blocked
+                ) else 0
                 out.writerow([build["id"], build["version"], suite, EXPECTED, len(values),
                               sum(r["status"] == "failed" for r in rows),
                               sum(r["status"] == "timeout" for r in rows), blocked_trials,
