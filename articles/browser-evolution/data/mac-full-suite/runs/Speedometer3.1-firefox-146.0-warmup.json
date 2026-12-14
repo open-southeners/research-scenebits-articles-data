@@ -1,0 +1,12 @@
+{
+  "suite": "Speedometer3.1",
+  "url": "https://browserbench.org/Speedometer3.1/",
+  "build": "firefox-146.0",
+  "version": "146.0",
+  "round": 0,
+  "phase": "warmup",
+  "setupStartedUtc": "2026-12-14T12:24:27+00:00",
+  "status": "failed",
+  "error": "session returned HTTP 500: Process (pid=87389) unexpectedly closed with status 1",
+  "finishedUtc": "2026-12-14T12:25:08+00:00"
+}

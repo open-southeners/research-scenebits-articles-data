@@ -1,0 +1,46 @@
+[
+  {
+    "id": 6204630775365632,
+    "browser_name": "servo",
+    "browser_version": "Servo 0.0.3-c62fbe725",
+    "os_name": "linux",
+    "os_version": "22.04",
+    "revision": "6868b09c4e",
+    "full_revision_hash": "6868b09c4e59c3ef9d222f791f5649b4437f73d9",
+    "results_url": "https://storage.googleapis.com/wptd/6868b09c4e59c3ef9d222f791f5649b4437f73d9/servo-Servo_0.0.3-c62fbe725-linux-22.04-9149470c92-summary_v2.json.gz",
+    "created_at": "2025-12-13T06:55:54.717954Z",
+    "time_start": "2025-12-13T02:21:58.383Z",
+    "time_end": "2025-12-13T03:39:36.62Z",
+    "raw_results_url": "https://storage.googleapis.com/wptd-results/6868b09c4e59c3ef9d222f791f5649b4437f73d9/servo-Servo_0.0.3-c62fbe725-linux-22.04-9149470c92/report.json",
+    "labels": [
+      "experimental",
+      "master",
+      "nightly",
+      "servo",
+      "taskcluster",
+      "user:chromium-wpt-export-bot"
+    ]
+  },
+  {
+    "id": 5173085960142848,
+    "browser_name": "servo",
+    "browser_version": "Servo 0.9.0-7eee18270",
+    "os_name": "linux",
+    "os_version": "22.04",
+    "revision": "3d7a5a5ccb",
+    "full_revision_hash": "3d7a5a5ccb0373abe7072dab20be08072ac99753",
+    "results_url": "https://storage.googleapis.com/wptd/3d7a5a5ccb0373abe7072dab20be08072ac99753/servo-Servo_0.9.0-7eee18270-linux-22.04-1aaa51dea7-summary_v2.json.gz",
+    "created_at": "2026-12-13T11:12:42.548774Z",
+    "time_start": "2026-12-13T06:32:57.253Z",
+    "time_end": "2026-12-13T08:18:27.097Z",
+    "raw_results_url": "https://storage.googleapis.com/wptd-results/3d7a5a5ccb0373abe7072dab20be08072ac99753/servo-Servo_0.9.0-7eee18270-linux-22.04-1aaa51dea7/report.json",
+    "labels": [
+      "experimental",
+      "master",
+      "nightly",
+      "servo",
+      "taskcluster",
+      "user:chromium-wpt-export-bot"
+    ]
+  }
+]

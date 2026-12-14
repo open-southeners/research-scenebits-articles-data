@@ -1,6 +1,6 @@
 # Web browser performance, compatibility, and evolution
 
-Desktop macOS study for Scenebits, with release cutoffs on 14 December 2025 and 14 December 2026 in Europe/Madrid. The four engines are Chromium/Blink, WebKit, Gecko, and Ladybird's LibWeb. The benchmark runs use an Apple M3 Max Mac with 48 GB RAM and macOS 27.2. [Host metadata](data/host.json) · [Release decisions and sources](data/versions.csv)
+Desktop macOS study for Scenebits, with release cutoffs on 14 December 2025 and 14 December 2026 in Europe/Madrid. The five engine families are Chromium/Blink, WebKit, Gecko, Ladybird’s LibWeb, and Servo. The benchmark runs use an Apple M3 Max Mac with 48 GB RAM and macOS 27.2. [Host metadata](data/host.json) · [Release decisions and sources](data/versions.csv)
 
 ## Browser selection
 
@@ -10,12 +10,17 @@ Desktop macOS study for Scenebits, with release cutoffs on 14 December 2025 and 
 | Safari | WebKit and JavaScriptCore, integrated into macOS | 26.2 stable | 27.2 stable |
 | Firefox | Gecko and SpiderMonkey, a fourth engine family for this Mac study | 146.0 stable | 162.0 stable |
 | Ladybird | Independent LibWeb and LibJS, with a public desktop alpha in 2026 | Source commit `46b32182413941d3cd9de505f44d7bfbef3ffccd` | 2026.50.2 alpha |
+| Servo (servoshell) | Independent Rust rendering engine with SpiderMonkey and a technology-demo shell | 14 December nightly, `0.0.3-0bdceee67` | `0.9.0-d3c09dcb1` |
 
-For stable browsers, use the latest broadly released desktop macOS version on each date. For Ladybird, use the latest public alpha in 2026 and the last commit on its default branch at or before 14 December 2025, 23:59:59 CET. Ladybird first shipped a public alpha on 23 November 2026. The Chrome bundle on this Mac was still on 158.0.8127.109, so its score has its own row. [Ladybird alpha announcement](https://ladybird.org/posts/alpha/)
+For stable browsers, use the latest broadly released desktop macOS version on each date. For Ladybird, use the latest public alpha in 2026 and the last commit on its default branch at or before 14 December 2025, 23:59:59 CET. Ladybird first shipped a public alpha on 23 November 2026. The Chrome bundle on this Mac was on 158.0.8127.109, so its score has its own row. [Ladybird alpha announcement](https://ladybird.org/posts/alpha/)
 
-Chromium and WebKit are open-source projects underlying the branded Chrome and Safari products. Brave, Edge, or Vivaldi would be useful for a second browser-feature comparison within the Chromium family. Servo 0.9.0 via servoshell would make an optional experimental engine comparison. Its demo browser has fewer product surfaces to evaluate. [Chromium project](https://www.chromium.org/chromium-projects/) · [WebKit](https://webkit.org/) · [Servo release](https://servo.org/blog/2026/12/11/servo-0.9.0-release/) · [Servo Book](https://book.servo.org/trying/getting-servoshell.html)
+Chromium and WebKit are open-source projects underlying the branded Chrome and Safari products. Brave, Edge, or Vivaldi would be useful for a second browser-feature comparison within the Chromium family. Servo is included as an engine comparison with Ladybird. Servoshell is a technology demo with fewer end-user browser features. Its 2025 nightly and 2026 release are official Apple Silicon builds. [Chromium project](https://www.chromium.org/chromium-projects/) · [WebKit](https://webkit.org/) · [Servo release](https://servo.org/blog/2026/12/11/servo-0.9.0-release/) · [Servo Book](https://book.servo.org/trying/getting-servoshell.html)
 
 ## Performance
+
+[Five-run study results and protocol](data/mac-full-suite/)
+
+### Initial pilots
 
 Single-run headed Speedometer 3.1 pilots. Scores measure web application responsiveness. Each JSON records the browser-reported version, UTC start time, viewport, display size, device pixel ratio, user agent, and displayed score. Use these measurements to validate the test procedure. Viewport height varied by browser, power and thermal conditions were not logged, and one run gives no estimate of run-to-run variance. Ladybird printed background callback errors during the run and returned a displayed score. [BrowserBench](https://browserbench.org/Speedometer3.1/)
 
@@ -29,7 +34,7 @@ Single-run headed Speedometer 3.1 pilots. Scores measure web application respons
 
 Google's Chrome for Testing index carries the exact newer version and lacks the historical stable patch 143.0.7499.110. The pilot uses 143.0.7499.42 as an available same-milestone proxy and uses the same testing distribution at both endpoints. For an exact Chrome product comparison, source the historical signed enterprise package from an existing archive and verify its version and provenance. Safari 26.2 requires a compatible archived macOS installation with that Safari build. If the OS or GPU environment differs, identify it with the score. Ladybird's 2025 endpoint requires a release-mode build from the pinned commit. Record toolchain and dependency revisions for that build. [Archive URLs and hashes](data/benchmark-downloads.csv) · [Chrome for Testing archive](https://github.com/GoogleChromeLabs/chrome-for-testing) · [Mozilla release archive](https://archive.mozilla.org/pub/firefox/releases/) · [Apple Safari 26.2 notes](https://developer.apple.com/documentation/safari-release-notes/safari-26_2-release-notes)
 
-The Firefox 146.0 GeckoDriver session failed during startup while the first-run Terms of Use window was open. Firefox 162.0 has a verified archive download and no measured score. Completing the exact Gecko pair requires a test profile with first-run setup completed by the tester. [Attempt record](data/benchmark-attempts.csv)
+The original Firefox 146.0 pilot was blocked by the first-run Terms of Use window. The five-run study uses isolated Firefox profiles after the tester completes that setup. [Initial attempt record](data/benchmark-attempts.csv)
 
 ### Publication run
 
@@ -50,7 +55,9 @@ python3 speedometer.py http://127.0.0.1:9515 chrome trial.json
 
 [Ladybird WPT summary](data/ladybird-wpt-summary.csv) reports 1,212 shared HTML and CSS test paths drawn from two archived Linux nightly runs near the cutoff dates. For example, the number of fully passed subgrid paths goes from 39 to 106 of 112. A path counts as fully passed when its overall status is PASS or when its overall status is OK with one or more subtests and every subtest passes. Test content and subtest counts can change at the same path. The runs use different revisions of WPT and Linux, and their engine commits differ from the macOS endpoints above. Treat them as evidence of direction. [Run metadata](data/ladybird-wpt-runs.json) · [Per-path results](data/ladybird-wpt-tests.csv) · [WPT summary format](https://github.com/web-platform-tests/wpt.fyi/blob/main/api/README.md#results-summaries)
 
-For the publication run, check out a single WPT revision and execute the same HTML/CSS paths in each build on the Mac. Start with the seven areas in the Ladybird sample. Keep missing, skipped, timeout, and crash states in the denominator when showing the proportion of scheduled paths fully passed, and include counts alongside any percentage. Supplement results with a few visual checks covering dialog dismissal, container query layout, anchor positioning, and subgrid alignment. [Run WPT locally](https://web-platform-tests.org/running-tests/from-local-system.html)
+The [Servo–Ladybird comparison](data/servo-ladybird-wpt-summary.csv) uses the 1,211 test paths present across both snapshots of both engines. In the 2026 Linux archive, Servo fully passed 113 of 140 shared dialog tests and Ladybird passed 128. For subgrid the counts were 42 and 106 of 112. Both Servo runs and both Ladybird runs use independently archived builds and WPT revisions. [Per-path results](data/servo-ladybird-wpt-tests.csv) · [Servo run metadata](data/servo-wpt-runs.json)
+
+For a matched local WPT study, check out a single WPT revision and execute the same HTML/CSS paths in each build on the Mac. Start with the seven areas in the Ladybird sample. Keep missing, skipped, timeout, and crash states in the denominator when showing the proportion of scheduled paths fully passed, and include counts alongside any percentage. Supplement results with a few visual checks covering dialog dismissal, container query layout, anchor positioning, and subgrid alignment. [Run WPT locally](https://web-platform-tests.org/running-tests/from-local-system.html)
 
 To regenerate the data, extract `package/data.json` from the [MDN BCD 8.1.13 archive](https://registry.npmjs.org/@mdn/browser-compat-data/-/browser-compat-data-8.1.13.tgz). Save each `results_url` from `data/ladybird-wpt-runs.json` to a decompressed JSON file. Pass the older WPT summary first.
 
