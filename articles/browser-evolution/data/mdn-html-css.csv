@@ -1,0 +1,52 @@
+feature,browser,year_ago_version,year_ago_status,current_version,current_status,mdn_support_statements,mdn_url
+html.elements.dialog.closedby,Google Chrome,143.0.7499.110,available,159.0.8154.59,available,"{""notes"": ""Before Chrome 154, touch events on the backdrop with <code>closedby=\""any\""</code> propagate to elements behind the dialog instead of being cancelled. See <a href=\""https://crbug.com/425579196\"">bug 425579196</a>."", ""version_added"": ""134""}",
+html.elements.dialog.closedby,Safari,26.2,unavailable,27.2,unavailable,"{""version_added"": ""27.3""}",
+html.elements.dialog.closedby,Firefox,146.0,available,162.0,available,"{""notes"": ""Touch events on the backdrop with <code>closedby=\""any\""</code> propagate to elements behind the dialog instead of being cancelled. See <a href=\""https://bugzil.la/2022750\"">bug 2022750</a>."", ""version_added"": ""141""}",
+html.elements.details.name,Google Chrome,143.0.7499.110,available,159.0.8154.59,available,"{""version_added"": ""120""}",
+html.elements.details.name,Safari,26.2,available,27.2,available,"{""version_added"": ""17.2""}",
+html.elements.details.name,Firefox,146.0,available,162.0,available,"{""version_added"": ""130""}",
+html.elements.select.hr_in_select,Google Chrome,143.0.7499.110,available,159.0.8154.59,available,"{""notes"": [""Exposes the <code>&lt;hr&gt;</code> visually in the page only when the menu is expanded (arrowing within the collapsed menu does not show them)."", ""Does not expose the <code>&lt;hr&gt;</code> in the accessibility tree.""], ""version_added"": ""119""}",
+html.elements.select.hr_in_select,Safari,26.2,available,27.2,available,"{""notes"": ""Does not expose the <code>&lt;hr&gt;</code> in the accessibility tree."", ""version_added"": ""17""}",
+html.elements.select.hr_in_select,Firefox,146.0,available,162.0,available,"{""notes"": ""Does not expose the <code>&lt;hr&gt;</code> in the accessibility tree."", ""version_added"": ""122""}",
+html.elements.template.shadowrootmode,Google Chrome,143.0.7499.110,available,159.0.8154.59,available,"[{""version_added"": ""111""}, {""alternative_name"": ""shadowroot"", ""version_added"": ""90"", ""version_last"": ""110"", ""version_removed"": ""111""}]",https://developer.mozilla.org/docs/Web/HTML/Reference/Elements/template#shadowrootmode
+html.elements.template.shadowrootmode,Safari,26.2,available,27.2,available,"{""version_added"": ""16.4""}",https://developer.mozilla.org/docs/Web/HTML/Reference/Elements/template#shadowrootmode
+html.elements.template.shadowrootmode,Firefox,146.0,available,162.0,available,"{""version_added"": ""123""}",https://developer.mozilla.org/docs/Web/HTML/Reference/Elements/template#shadowrootmode
+html.elements.button.commandfor,Google Chrome,143.0.7499.110,available,159.0.8154.59,available,"{""version_added"": ""135""}",
+html.elements.button.commandfor,Safari,26.2,available,27.2,available,"{""version_added"": ""26.2""}",
+html.elements.button.commandfor,Firefox,146.0,available,162.0,available,"{""version_added"": ""144""}",
+html.global_attributes.inert,Google Chrome,143.0.7499.110,available,159.0.8154.59,available,"{""version_added"": ""102""}",https://developer.mozilla.org/docs/Web/HTML/Reference/Global_attributes/inert
+html.global_attributes.inert,Safari,26.2,available,27.2,available,"{""version_added"": ""15.5""}",https://developer.mozilla.org/docs/Web/HTML/Reference/Global_attributes/inert
+html.global_attributes.inert,Firefox,146.0,available,162.0,available,"{""version_added"": ""112""}",https://developer.mozilla.org/docs/Web/HTML/Reference/Global_attributes/inert
+html.global_attributes.popover,Google Chrome,143.0.7499.110,available,159.0.8154.59,available,"{""version_added"": ""114""}",https://developer.mozilla.org/docs/Web/HTML/Reference/Global_attributes/popover
+html.global_attributes.popover,Safari,26.2,available,27.2,available,"{""version_added"": ""17""}",https://developer.mozilla.org/docs/Web/HTML/Reference/Global_attributes/popover
+html.global_attributes.popover,Firefox,146.0,available,162.0,available,"{""version_added"": ""125""}",https://developer.mozilla.org/docs/Web/HTML/Reference/Global_attributes/popover
+html.global_attributes.popover.hint,Google Chrome,143.0.7499.110,partial,159.0.8154.59,available,"[{""version_added"": ""151""}, {""notes"": ""Implements an older version of the specification with inconsistent behaviors. See <a href=\""https://crbug.com/499019927\"">bug 499019927</a>."", ""partial_implementation"": true, ""version_added"": ""133"", ""version_last"": ""150"", ""version_removed"": ""151""}]",
+html.global_attributes.popover.hint,Safari,26.2,unavailable,27.2,unavailable,"{""version_added"": ""27.3""}",
+html.global_attributes.popover.hint,Firefox,146.0,unavailable,162.0,available,"[{""version_added"": ""153""}, {""notes"": ""Implements an older version of the specification with inconsistent behaviors. See <a href=\""https://bugzil.la/2029974\"">bug 2029974</a>."", ""partial_implementation"": true, ""version_added"": ""149"", ""version_last"": ""152"", ""version_removed"": ""153""}]",
+css.properties.grid-template-columns.subgrid,Google Chrome,143.0.7499.110,available,159.0.8154.59,available,"{""version_added"": ""117""}",https://developer.mozilla.org/docs/Web/CSS/Guides/Grid_layout/Subgrid
+css.properties.grid-template-columns.subgrid,Safari,26.2,available,27.2,available,"{""version_added"": ""16""}",https://developer.mozilla.org/docs/Web/CSS/Guides/Grid_layout/Subgrid
+css.properties.grid-template-columns.subgrid,Firefox,146.0,available,162.0,available,"{""version_added"": ""71""}",https://developer.mozilla.org/docs/Web/CSS/Guides/Grid_layout/Subgrid
+css.properties.container-type.inline-size,Google Chrome,143.0.7499.110,available,159.0.8154.59,available,"{""version_added"": ""105""}",
+css.properties.container-type.inline-size,Safari,26.2,available,27.2,available,"{""version_added"": ""16""}",
+css.properties.container-type.inline-size,Firefox,146.0,available,162.0,available,"{""version_added"": ""110""}",
+css.properties.container-type.scroll-state,Google Chrome,143.0.7499.110,available,159.0.8154.59,available,"{""version_added"": ""133""}",
+css.properties.container-type.scroll-state,Safari,26.2,unavailable,27.2,unavailable,"{""version_added"": false}",
+css.properties.container-type.scroll-state,Firefox,146.0,unavailable,162.0,unavailable,"{""version_added"": false}",
+css.properties.anchor-name,Google Chrome,143.0.7499.110,available,159.0.8154.59,available,"{""version_added"": ""125""}",https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/anchor-name
+css.properties.anchor-name,Safari,26.2,available,27.2,available,"{""version_added"": ""26""}",https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/anchor-name
+css.properties.anchor-name,Firefox,146.0,unavailable,162.0,available,"{""version_added"": ""147""}",https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/anchor-name
+css.properties.field-sizing,Google Chrome,143.0.7499.110,available,159.0.8154.59,available,"{""version_added"": ""123""}",https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/field-sizing
+css.properties.field-sizing,Safari,26.2,available,27.2,available,"{""version_added"": ""26.2""}",https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/field-sizing
+css.properties.field-sizing,Firefox,146.0,unavailable,162.0,available,"{""version_added"": ""152""}",https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/field-sizing
+css.properties.text-wrap.pretty,Google Chrome,143.0.7499.110,available,159.0.8154.59,available,"{""version_added"": ""117""}",
+css.properties.text-wrap.pretty,Safari,26.2,available,27.2,available,"{""version_added"": ""26""}",
+css.properties.text-wrap.pretty,Firefox,146.0,unavailable,162.0,unavailable,"{""version_added"": false}",
+css.selectors.has,Google Chrome,143.0.7499.110,available,159.0.8154.59,available,"{""version_added"": ""105""}",https://developer.mozilla.org/docs/Web/CSS/Reference/Selectors/:has
+css.selectors.has,Safari,26.2,available,27.2,available,"{""version_added"": ""15.4""}",https://developer.mozilla.org/docs/Web/CSS/Reference/Selectors/:has
+css.selectors.has,Firefox,146.0,available,162.0,available,"{""version_added"": ""121""}",https://developer.mozilla.org/docs/Web/CSS/Reference/Selectors/:has
+css.at-rules.scope,Google Chrome,143.0.7499.110,available,159.0.8154.59,available,"{""version_added"": ""118""}",https://developer.mozilla.org/docs/Web/CSS/Reference/At-rules/@scope
+css.at-rules.scope,Safari,26.2,partial,27.2,available,"[{""notes"": ""Before Safari 27, CSS rules within <code>@scope</code> are not applied to elements slotted into a shadow tree when the scoping root is outside the shadow host. See <a href=\""https://webkit.org/b/307238\"">bug 307238</a>."", ""version_added"": ""26.4""}, {""notes"": ""CSS rules within <code>@scope</code> are not applied to <code>&lt;input&gt;</code> and <code>&lt;textarea&gt;</code> elements."", ""partial_implementation"": true, ""version_added"": ""26"", ""version_last"": ""26.3"", ""version_removed"": ""26.4""}, {""version_added"": ""17.4"", ""version_last"": ""18.6"", ""version_removed"": ""26""}]",https://developer.mozilla.org/docs/Web/CSS/Reference/At-rules/@scope
+css.at-rules.scope,Firefox,146.0,available,162.0,available,"{""version_added"": ""146""}",https://developer.mozilla.org/docs/Web/CSS/Reference/At-rules/@scope
+css.at-rules.starting-style,Google Chrome,143.0.7499.110,available,159.0.8154.59,available,"{""version_added"": ""117""}",https://developer.mozilla.org/docs/Web/CSS/Reference/At-rules/@starting-style
+css.at-rules.starting-style,Safari,26.2,available,27.2,available,"{""version_added"": ""17.5""}",https://developer.mozilla.org/docs/Web/CSS/Reference/At-rules/@starting-style
+css.at-rules.starting-style,Firefox,146.0,available,162.0,available,"{""version_added"": ""129""}",https://developer.mozilla.org/docs/Web/CSS/Reference/At-rules/@starting-style

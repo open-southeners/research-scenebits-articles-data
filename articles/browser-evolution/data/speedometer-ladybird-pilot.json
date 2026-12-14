@@ -1,0 +1,18 @@
+{
+  "benchmark": "https://browserbench.org/Speedometer3.1/",
+  "browser": "ladybird",
+  "browserVersion": "2026.50.2",
+  "startedUtc": "2026-12-14T12:06:51+00:00",
+  "mode": "headed WebDriver pilot",
+  "viewport": [
+    1280,
+    824
+  ],
+  "screen": [
+    1728,
+    1117
+  ],
+  "devicePixelRatio": 2,
+  "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) Ladybird/2026.50.2 AppleWebKit/537.36 (KHTML, like Gecko) Chrome/153.0.0.0 Safari/537.36",
+  "displayedScore": "18.5"
+}

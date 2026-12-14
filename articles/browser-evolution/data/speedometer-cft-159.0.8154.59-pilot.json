@@ -1,0 +1,18 @@
+{
+  "benchmark": "https://browserbench.org/Speedometer3.1/",
+  "browser": "chrome",
+  "browserVersion": "159.0.8154.59",
+  "startedUtc": "2026-12-14T12:08:34+00:00",
+  "mode": "headed WebDriver pilot",
+  "devicePixelRatio": 2,
+  "screen": [
+    1728,
+    1117
+  ],
+  "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36",
+  "viewport": [
+    1280,
+    700
+  ],
+  "displayedScore": "49.9"
+}

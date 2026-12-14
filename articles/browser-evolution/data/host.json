@@ -1,0 +1,10 @@
+{
+  "inventoryDate": "2026-12-14",
+  "timezone": "Europe/Madrid",
+  "modelIdentifier": "Mac15,9",
+  "chip": "Apple M3 Max",
+  "architecture": "arm64",
+  "memoryGB": 48,
+  "operatingSystem": "macOS 27.2",
+  "operatingSystemBuild": "26B131"
+}

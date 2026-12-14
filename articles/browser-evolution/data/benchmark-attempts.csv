@@ -1,0 +1,2 @@
+date,browser,version,benchmark,outcome,detail
+2026-12-14,Firefox,146.0,Speedometer 3.1,session_failed,GeckoDriver session creation returned HTTP 500 while the Firefox first-run Terms of Use window was open.
