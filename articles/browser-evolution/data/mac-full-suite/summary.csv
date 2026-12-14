@@ -1,28 +1,28 @@
-build,version,suite,expected,complete,failed,timeout,blocked,pending,off_target_viewport,target_frame_rates,median,minimum,maximum
-chrome-installed-158,158.0.8127.109,Speedometer3.1,5,0,0,0,0,5,0,,,,
-chrome-installed-158,158.0.8127.109,JetStream3.0,5,0,0,0,0,5,0,,,,
-chrome-installed-158,158.0.8127.109,MotionMark1.3.2,5,0,0,0,0,5,0,,,,
-safari-27.2,27.2,Speedometer3.1,5,1,0,0,0,4,0,,46.3,46.3,46.3
-safari-27.2,27.2,JetStream3.0,5,0,0,0,0,5,0,,,,
-safari-27.2,27.2,MotionMark1.3.2,5,0,0,0,0,5,0,,,,
-ladybird-2026.50.2,2026.50.2,Speedometer3.1,5,1,0,0,0,4,0,,17.9,17.9,17.9
-ladybird-2026.50.2,2026.50.2,JetStream3.0,5,0,0,0,0,5,0,,,,
-ladybird-2026.50.2,2026.50.2,MotionMark1.3.2,5,0,0,0,0,5,0,,,,
-chrome-for-testing-143,143.0.7499.42,Speedometer3.1,5,1,0,0,0,4,0,,42.5,42.5,42.5
-chrome-for-testing-143,143.0.7499.42,JetStream3.0,5,0,0,0,0,5,0,,,,
-chrome-for-testing-143,143.0.7499.42,MotionMark1.3.2,5,0,0,0,0,5,0,,,,
-chrome-for-testing-159,159.0.8154.59,Speedometer3.1,5,1,0,0,0,4,0,,48.8,48.8,48.8
-chrome-for-testing-159,159.0.8154.59,JetStream3.0,5,0,0,0,0,5,0,,,,
-chrome-for-testing-159,159.0.8154.59,MotionMark1.3.2,5,0,0,0,0,5,0,,,,
-servo-0.9.0,0.9.0,Speedometer3.1,5,0,0,0,0,5,0,,,,
-servo-0.9.0,0.9.0,JetStream3.0,5,0,0,0,0,5,0,,,,
-servo-0.9.0,0.9.0,MotionMark1.3.2,5,0,0,0,0,5,0,,,,
-servo-2025-12-14,2025-12-14 nightly,Speedometer3.1,5,0,0,0,5,0,0,,,,
-servo-2025-12-14,2025-12-14 nightly,JetStream3.0,5,0,0,0,5,0,0,,,,
-servo-2025-12-14,2025-12-14 nightly,MotionMark1.3.2,5,0,0,0,5,0,0,,,,
-firefox-146.0,146.0,Speedometer3.1,5,0,0,0,0,5,0,,,,
-firefox-146.0,146.0,JetStream3.0,5,0,0,0,0,5,0,,,,
-firefox-146.0,146.0,MotionMark1.3.2,5,0,0,0,0,5,0,,,,
-firefox-162.0,162.0,Speedometer3.1,5,0,0,0,0,5,0,,,,
-firefox-162.0,162.0,JetStream3.0,5,0,0,0,0,5,0,,,,
-firefox-162.0,162.0,MotionMark1.3.2,5,0,0,0,0,5,0,,,,
+build,version,suite,expected,complete,failed,timeout,blocked,pending,off_target_viewport,target_frame_rates,median,minimum,maximum,hardware_samples,median_cpu_seconds,median_mean_cpu_percent,median_peak_footprint_mib,median_peak_resident_mib
+chrome-installed-158,158.0.8127.109,Speedometer3.1,5,5,0,0,0,0,0,,50.4,50.0,50.8,5,20.376,167.58,1614.89,1401.44
+chrome-installed-158,158.0.8127.109,JetStream3.0,5,0,0,0,0,5,0,,,,,0,,,,
+chrome-installed-158,158.0.8127.109,MotionMark1.3.2,5,0,0,0,0,5,0,,,,,0,,,,
+safari-27.2,27.2,Speedometer3.1,5,5,0,0,0,0,0,,47.6,47.3,47.8,5,26.543,164.53,1603.85,1077.11
+safari-27.2,27.2,JetStream3.0,5,0,0,0,0,5,0,,,,,0,,,,
+safari-27.2,27.2,MotionMark1.3.2,5,0,0,0,0,5,0,,,,,0,,,,
+ladybird-2026.50.2,2026.50.2,Speedometer3.1,5,5,0,0,0,0,0,,18.1,18.0,18.9,5,43.814,166.82,1287.21,915.86
+ladybird-2026.50.2,2026.50.2,JetStream3.0,5,0,0,0,0,5,0,,,,,0,,,,
+ladybird-2026.50.2,2026.50.2,MotionMark1.3.2,5,0,0,0,0,5,0,,,,,0,,,,
+chrome-for-testing-143,143.0.7499.42,Speedometer3.1,5,4,1,0,0,0,0,,44.75,44.5,44.9,4,20.877,147.02,1985.895,1857.41
+chrome-for-testing-143,143.0.7499.42,JetStream3.0,5,0,0,0,0,5,0,,,,,0,,,,
+chrome-for-testing-143,143.0.7499.42,MotionMark1.3.2,5,0,0,0,0,5,0,,,,,0,,,,
+chrome-for-testing-159,159.0.8154.59,Speedometer3.1,5,5,0,0,0,0,0,,50.3,50.3,50.5,5,20.033,123.91,1609.59,1567.44
+chrome-for-testing-159,159.0.8154.59,JetStream3.0,5,0,0,0,0,5,0,,,,,0,,,,
+chrome-for-testing-159,159.0.8154.59,MotionMark1.3.2,5,0,0,0,0,5,0,,,,,0,,,,
+servo-0.9.0,0.9.0,Speedometer3.1,5,5,0,0,0,0,0,,17.7,17.2,17.9,5,40.114,123.56,2471.15,1798.81
+servo-0.9.0,0.9.0,JetStream3.0,5,0,0,0,0,5,0,,,,,0,,,,
+servo-0.9.0,0.9.0,MotionMark1.3.2,5,0,0,0,0,5,0,,,,,0,,,,
+servo-2025-12-14,2025-12-14 nightly,Speedometer3.1,5,0,0,0,5,0,0,,,,,0,,,,
+servo-2025-12-14,2025-12-14 nightly,JetStream3.0,5,0,0,0,5,0,0,,,,,0,,,,
+servo-2025-12-14,2025-12-14 nightly,MotionMark1.3.2,5,0,0,0,5,0,0,,,,,0,,,,
+firefox-146.0,146.0,Speedometer3.1,5,0,0,0,5,0,0,,,,,0,,,,
+firefox-146.0,146.0,JetStream3.0,5,0,0,0,5,0,0,,,,,0,,,,
+firefox-146.0,146.0,MotionMark1.3.2,5,0,0,0,5,0,0,,,,,0,,,,
+firefox-162.0,162.0,Speedometer3.1,5,5,0,0,0,0,0,,40.2,39.9,40.6,5,27.715,171.21,4063.56,4322.73
+firefox-162.0,162.0,JetStream3.0,5,0,0,0,0,5,0,,,,,0,,,,
+firefox-162.0,162.0,MotionMark1.3.2,5,0,0,0,0,5,0,,,,,0,,,,
