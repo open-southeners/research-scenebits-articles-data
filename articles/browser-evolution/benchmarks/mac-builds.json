@@ -6,6 +6,6 @@
   {"id":"chrome-for-testing-159","browser":"chrome","version":"159.0.8154.59","driver":["{root}/159.0.8154.59/chromedriver-mac-arm64/chromedriver","--port={port}"],"binary":"{root}/159.0.8154.59/chrome-mac-arm64/Google Chrome for Testing.app/Contents/MacOS/Google Chrome for Testing"},
   {"id":"servo-0.9.0","browser":"servo","version":"0.9.0","driver":["{root}/servo-0.9.0/Servo.app/Contents/MacOS/servoshell","--webdriver={port}","--window-size=1440x840","about:blank"]},
   {"id":"servo-2025-12-14","browser":"servo","version":"2025-12-14 nightly","driver":["{root}/servo-2025-12-14/Servo.app/Contents/MacOS/servo","--webdriver={port}","--window-size=1440x840","about:blank"]},
-  {"id":"firefox-146.0","browser":"firefox","version":"146.0","driver":["{root}/geckodriver/geckodriver","--host","127.0.0.1","--port","{port}"],"binary":"{root}/firefox-146.0/mount/Firefox.app/Contents/MacOS/firefox","profile":"{root}/firefox-146.0/pinned-profile"},
+  {"id":"firefox-146.0","browser":"firefox","version":"146.0","driver":["{root}/geckodriver-0.36.0/geckodriver","--host","127.0.0.1","--port","{port}","--marionette-port","{aux_port}"],"binary":"{root}/firefox-146.0/benchmark/Firefox.app/Contents/MacOS/firefox","profile":"{root}/firefox-146.0/pinned-profile"},
   {"id":"firefox-162.0","browser":"firefox","version":"162.0","driver":["{root}/geckodriver/geckodriver","--host","127.0.0.1","--port","{port}"],"binary":"{root}/firefox-162.0/mount/Firefox.app/Contents/MacOS/firefox","profile":"{root}/firefox-162.0/accepted-profile"}
 ]

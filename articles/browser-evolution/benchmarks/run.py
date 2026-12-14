@@ -16,6 +16,8 @@ from urllib.error import HTTPError, URLError
 from urllib.request import Request, urlopen
 from zipfile import ZIP_DEFLATED, ZipFile
 
+from mac_usage import MacUsage
+
 SUITES = {
     "Speedometer3.1": {
         "start": ".start-tests-button",
@@ -45,8 +47,9 @@ SUITES = {
 }
 TARGET = (1440, 840)
 ELEMENT = "element-6066-11e4-a52e-4f735466cecf"
+ORIGIN = "https://browserbench.org"
 DISPLAY = """return {viewport: [innerWidth, innerHeight],
-    screen: [screen.width, screen.height], devicePixelRatio,
+    screen: [screen.width, screen.height], devicePixelRatio, crossOriginIsolated,
     visibility: document.visibilityState, focused: document.hasFocus(), userAgent: navigator.userAgent};"""
 
 
@@ -89,12 +92,14 @@ def profile_archive(path):
 
 @contextmanager
 def browser(build, root, log):
-    with socket.socket() as reservation:
+    with socket.socket() as reservation, socket.socket() as auxiliary:
         reservation.bind(("127.0.0.1", 0))
+        auxiliary.bind(("127.0.0.1", 0))
         port = reservation.getsockname()[1]
+        aux_port = auxiliary.getsockname()[1]
     base = f"http://127.0.0.1:{port}"
     with TemporaryDirectory(prefix="scenebits-bench-") as profile, log.open("wb") as stream:
-        context = {"port": port, "root": root, "profile": profile}
+        context = {"port": port, "aux_port": aux_port, "root": root, "profile": profile}
         command = [part.format(**context) for part in build["driver"]]
         process = subprocess.Popen(command, stdout=stream, stderr=subprocess.STDOUT)
         route = None
@@ -119,10 +124,11 @@ def browser(build, root, log):
                 caps["moz:firefoxOptions"] = {
                     "binary": build["binary"].format(**context),
                     "profile": profile_archive(Path(build["profile"].format(**context))),
+                    "prefs": {"app.update.disabledForTesting": True},
                 }
             session = request(base, "/session", {"capabilities": {"alwaysMatch": caps}}, timeout=80)
             route = "/session/" + session["sessionId"]
-            yield base, route, session.get("capabilities", {})
+            yield base, route, session.get("capabilities", {}), process.pid
         finally:
             if route:
                 with suppress(DriverError, OSError):
@@ -165,7 +171,7 @@ def text_expression(selector):
 
 def trial(build, suite, root, log, result):
     config = SUITES[suite]
-    with browser(build, root, log) as (base, route, capabilities):
+    with browser(build, root, log) as (base, route, capabilities, driver_pid):
         actual = capabilities.get("browserVersion")
         result["webdriverVersion"] = actual
         if build["browser"] != "servo" and actual != build["version"]:
@@ -197,39 +203,53 @@ def trial(build, suite, root, log, result):
         else:
             raise BenchmarkError(f"The start control did not appear within 90 seconds: {selector}")
         button = request(base, route + "/element", {"using": "css selector", "value": selector})
+        usage = MacUsage(driver_pid, build["browser"])
+        usage.start()
         result["startedUtc"] = now()
-        request(base, route + "/element/" + button[ELEMENT] + "/click", {})
-        deadline = time.monotonic() + config["limit"]
-        while time.monotonic() < deadline:
-            time.sleep(10)
-            state = script(base, route, f"""
-                return {{score: {text_expression(config['score'])},
-                    error: {('JetStream.errors?.map(e => e.name + ": " + e.error).join("; ")' if suite == 'JetStream3.0' else "''")}}};
-            """)
-            if state.get("error"):
-                raise BenchmarkError(state["error"][:500])
-            if state["score"]:
-                score_text = state["score"]
-                number = re.match(r"^([0-9]+(?:\.[0-9]+)?)(?:\s|$)", score_text)
-                if number is None or not math.isfinite(float(number[1])) or float(number[1]) <= 0:
-                    raise BenchmarkError(f"Invalid displayed score: {score_text}")
-                result.update(status="complete", displayedScore=score_text, score=float(number[1]))
-                try:
-                    result["details"] = script(
-                        base, route, "const read = s => document.querySelector(s)?.textContent.trim();"
-                        + config["details"])
-                    if suite == "Speedometer3.1" and result["details"].get("exportAvailable"):
-                        result["metrics"] = request(base, route + "/execute/async", {
-                            "script": """const done = arguments[arguments.length - 1];
-                                fetch(document.querySelector('#download-full-json').href)
-                                    .then(r => r.json()).then(done).catch(() => done(null));""",
-                            "args": [],
-                        })
-                except (DriverError, OSError) as error:
-                    result["detailsError"] = str(error)[:500]
-                return
-        raise TimeoutError(f"No valid score after {config['limit']} seconds")
+        try:
+            measure(base, route, button, config, suite, result, usage)
+        finally:
+            result["hardware"] = usage.finish()
 
+
+def measure(base, route, button, config, suite, result, usage):
+    request(base, route + "/element/" + button[ELEMENT] + "/click", {})
+    deadline = time.monotonic() + config["limit"]
+    while time.monotonic() < deadline:
+        time.sleep(2)
+        state = script(base, route, f"""
+            return {{score: {text_expression(config['score'])},
+                transport: [document, ...Array.from(document.querySelectorAll('iframe'), frame => frame.contentDocument)]
+                    .map(doc => doc?.querySelector('h1')?.textContent.trim())
+                    .find(title => /^(?:50[234]) (?:Bad Gateway|Service Temporarily Unavailable|Gateway Timeout)/i.test(title || '')),
+                error: {('JetStream.errors?.map(e => e.name + ": " + e.error).join("; ")' if suite == 'JetStream3.0' else "''")}}};
+        """)
+        if state.get("transport"):
+            raise BenchmarkError(f"Benchmark resource returned {state['transport']}")
+        if state.get("error"):
+            raise BenchmarkError(state["error"][:500])
+        if state["score"]:
+            score_text = state["score"]
+            number = re.match(r"^([0-9]+(?:\.[0-9]+)?)(?:\s|$)", score_text)
+            if number is None or not math.isfinite(float(number[1])) or float(number[1]) <= 0:
+                raise BenchmarkError(f"Invalid displayed score: {score_text}")
+            result.update(status="complete", displayedScore=score_text, score=float(number[1]))
+            usage.finish()
+            try:
+                result["details"] = script(
+                    base, route, "const read = s => document.querySelector(s)?.textContent.trim();"
+                    + config["details"])
+                if suite == "Speedometer3.1" and result["details"].get("exportAvailable"):
+                    result["metrics"] = request(base, route + "/execute/async", {
+                        "script": """const done = arguments[arguments.length - 1];
+                            fetch(document.querySelector('#download-full-json').href)
+                                .then(r => r.json()).then(done).catch(() => done(null));""",
+                        "args": [],
+                    })
+            except (DriverError, OSError) as error:
+                result["detailsError"] = str(error)[:500]
+            return
+    raise TimeoutError(f"No valid score after {config['limit']} seconds")
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
@@ -239,9 +259,12 @@ def main():
     parser.add_argument("--build", action="append", required=True, help="Build id, repeat as needed")
     parser.add_argument("--suite", action="append", choices=SUITES)
     parser.add_argument("--rounds", type=int, default=5)
+    parser.add_argument("--origin", default=ORIGIN, help="Official or loopback benchmark origin")
     parser.add_argument("--measured-start", type=int, default=1)
     parser.add_argument("--skip-warmup", action="store_true")
     args = parser.parse_args()
+    if not re.fullmatch(r"https://browserbench\.org|http://127\.0\.0\.1:\d+", args.origin):
+        parser.error("--origin must be BrowserBench or an HTTP loopback server")
     builds = {b["id"]: b for b in json.loads(Path(__file__).with_name("mac-builds.json").read_text())}
     selected = [builds[name] for name in args.build]
     args.output.mkdir(parents=True, exist_ok=True)
@@ -264,7 +287,7 @@ def main():
                         continue
                 print(now(), "starting", key, flush=True)
                 result = {
-                    "suite": suite, "url": f"https://browserbench.org/{suite}/",
+                    "suite": suite, "url": f"{args.origin}/{suite}/",
                     "build": build["id"], "version": build["version"], "round": index,
                     "phase": "warmup" if index == 0 else "measured",
                     "setupStartedUtc": now(),

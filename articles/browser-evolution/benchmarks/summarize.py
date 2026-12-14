@@ -33,7 +33,9 @@ def main():
         out = csv.writer(file, lineterminator="\n")
         out.writerow(["build", "version", "suite", "expected", "complete", "failed",
                       "timeout", "blocked", "pending", "off_target_viewport", "target_frame_rates",
-                      "median", "minimum", "maximum"])
+                      "median", "minimum", "maximum", "hardware_samples",
+                      "median_cpu_seconds", "median_mean_cpu_percent",
+                      "median_peak_footprint_mib", "median_peak_resident_mib"])
         for build in builds:
             for suite in SUITES:
                 rows = groups[build["id"], suite]
@@ -42,6 +44,13 @@ def main():
                 fps = [re.search(r"@ (\d+(?:\.\d+)?)fps", row["displayedScore"]) for row in completed]
                 rows_with_other_viewports = sum(tuple(row["display"]["viewport"]) != TARGET
                                                 for row in completed)
+                hardware = [row["hardware"] for row in completed
+                            if row.get("hardware", {}).get("distinctSampledProcesses")]
+
+                def hardware_median(metric):
+                    numbers = [row[metric] for row in hardware if row.get(metric) is not None]
+                    return round(median(numbers), 3) if numbers else ""
+
                 remaining = EXPECTED - len(rows)
                 blocked_trials = remaining if build["id"] in blocked else 0
                 out.writerow([build["id"], build["version"], suite, EXPECTED, len(values),
@@ -50,7 +59,9 @@ def main():
                               remaining - blocked_trials,
                               rows_with_other_viewports, " ".join(sorted({m[1] for m in fps if m})),
                               median(values) if values else "", min(values) if values else "",
-                              max(values) if values else ""])
+                              max(values) if values else "", len(hardware), hardware_median("cpuSeconds"),
+                              hardware_median("meanCpuPercent"), hardware_median("peakPhysicalFootprintMiB"),
+                              hardware_median("peakResidentMiB")])
 
 
 if __name__ == "__main__":

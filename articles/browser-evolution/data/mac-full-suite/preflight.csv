@@ -1,3 +1,5 @@
 build,scope,status,detail
 servo-2025-12-14,Measured BrowserBench suite,blocked,The archived nightly kept reporting a hidden page even after WebDriver switched to its focused window. It also reported version 0.0.1 in the browser API despite the archive binary identifying itself as 0.0.3-0bdceee67. Archived WPT evidence is available.
 firefox-146.0,First writable app copy,replaced,Firefox updated the copy to 162.0 before the benchmark. The runner rejected the version mismatch and uses the verified 146.0 archive mounted read-only.
+chrome-for-testing-159,Hosted Speedometer 3.1 round 2,discarded,The Observable Plot subtest returned HTTP 503. It produced no accepted score. Hosted trials were separated before the restart with uniform telemetry and pinned loopback assets.
+firefox-146.0,Local GeckoDriver automation,blocked,The exact accepted 146.0 profile and release were verified. GeckoDriver failed to establish a session with two driver versions on both the read-only app and a verified temporary copy.

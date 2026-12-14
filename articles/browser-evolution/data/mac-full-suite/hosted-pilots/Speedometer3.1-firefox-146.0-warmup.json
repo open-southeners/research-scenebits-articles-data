@@ -5,8 +5,8 @@
   "version": "146.0",
   "round": 0,
   "phase": "warmup",
-  "setupStartedUtc": "2026-12-14T12:24:27+00:00",
+  "setupStartedUtc": "2026-12-14T12:31:55+00:00",
   "status": "failed",
-  "error": "session returned HTTP 500: Process (pid=87389) unexpectedly closed with status 1",
-  "finishedUtc": "2026-12-14T12:25:08+00:00"
+  "error": "session returned HTTP 500: Process unexpectedly closed with status 1",
+  "finishedUtc": "2026-12-14T12:32:00+00:00"
 }
